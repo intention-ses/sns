@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEAmai 鎌倉</title>
+<meta name="claude:search" content="鎌倉・小町通りの串焼売のお店SEAmai Kamakuraのホームページ。トップでは木箱に並んだ6種類の串焼売を3Dで回して眺められ、味を選ぶとその串に寄って値段が出ます。メニュー、まとめ買い価格、スープ餃子、ドリンク、写真、アクセスと店舗情報を載せた、落ち着いた昔ながらの店舗サイトです。">
+<meta name="description" content="SEAmai Kamakura（シーマイ鎌倉）鎌倉・小町通りの串焼売のお店。JR鎌倉駅東口から徒歩2分。えび・しらす・たこ・いか・チーズ・しゅうまい。毎日9:00〜19:00。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* VOICE a classic, familiar Japanese shop homepage, calm and easy to read
+   IDEA the standard Komachi-dori shop site: centred logo, centred nav, a live 3D look into the shop's display tray, centred section titles, info table
+   PICTURE a realistic 3D wooden tray of every flavour on lace paper, steam rising, drag to turn, pick a flavour to move in on it
+   COLOUR warm paper white ground, black text, light beige header, brand navy used only for the logo and buttons, dark footer
+   TYPE Noto Sans JP throughout, English section titles with Japanese beneath
+   LAYOUT single centred column up to 960px; 3D hero 1100px wide; menu 3 columns, 2 on phone; table rows stack on phone */
+:root{color-scheme:light;--bg:#f7f6f2;--ink:#1a1a1a;--soft:#5d5d5d;--line:#bdbdbd;--head:#f1eadc;--navy:#22389a;--foot:#222}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;color:var(--ink);font:16px/1.9 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip;background-color:var(--bg);background-image:radial-gradient(circle at 50% 50%,transparent 27px,rgba(0,0,0,.035) 28px,transparent 29px);background-size:56px 56px}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+.in{max-width:960px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--head);position:relative}
+.logo{display:flex;flex-direction:column;align-items:center;padding:22px 16px 6px;text-decoration:none}
+.logo .w{display:flex;align-items:center;gap:12px;color:var(--navy)}
+.logo svg{width:84px;height:28px}
+.logo b{font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:.04em;line-height:1.2}
+.logo b span{font-weight:400;font-size:.6em;margin-left:6px}
+.logo small{font-size:13px;letter-spacing:.2em;color:var(--soft)}
+.lang{position:absolute;top:14px;right:14px;display:flex;border:1px solid #c9bda6;border-radius:999px;background:#fff;overflow:hidden}
+.lang button{font:700 13px "Noto Sans JP",sans-serif;border:0;background:none;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--soft)}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--head);border-bottom:1px solid #e2d6bf}
+nav ul{list-style:none;margin:0 auto;padding:4px 12px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(14px,4vw,48px);max-width:960px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;text-decoration:none}
+nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:6px}
+.mv{max-width:1100px;margin:0 auto;background:#1c130d}
+.stage{position:relative;aspect-ratio:16/8;overflow:hidden;background:#1c130d}
+.stage>img,.stage>canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage>img{object-fit:cover;transition:opacity .8s}
+.stage>canvas{opacity:0;transition:opacity .8s;cursor:grab}
+.stage>canvas:active{cursor:grabbing}
+.stage.on>canvas{opacity:1}
+.stage.on>img{opacity:0}
+.tag{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.94);padding:8px 16px 10px;line-height:1.35;pointer-events:none;border-left:4px solid var(--navy)}
+.tag b{display:block;font-size:18px}
+.tag span{font-size:13px;color:var(--soft)}
+.tag .yen{font-size:16px;margin-left:8px;color:var(--ink)}
+.hint{position:absolute;right:14px;top:12px;font-size:13px;color:#f1e4d2;background:rgba(0,0,0,.35);padding:2px 10px;pointer-events:none}
+.stage:not(.on) .tag,.stage:not(.on) .hint{display:none}
+.pickbar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px;background:var(--head);border-bottom:1px solid #e2d6bf}
+.pickbar button{font:700 14px "Noto Sans JP",sans-serif;min-height:44px;padding:0 16px;border:1px solid #c9bda6;background:#fff;color:var(--ink);cursor:pointer}
+.pickbar button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.pickbar button:hover{border-color:var(--navy)}
+section{padding:clamp(48px,7vw,88px) 0 0}
+.t{text-align:center;margin:0 0 32px}
+.t h2{margin:0;font-size:clamp(22px,3vw,26px);font-weight:700;letter-spacing:.12em;line-height:1.3}
+.t span{display:block;font-size:13px;color:var(--soft);letter-spacing:.1em}
+.intro{text-align:center}
+.intro h1{font-size:clamp(20px,2.6vw,24px);margin:0 0 18px;line-height:1.5}
+.intro p{margin:0 auto;max-width:34em}
+.pick{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.pick img{aspect-ratio:1;object-fit:cover;width:100%}
+.pick h3{font-size:16px;margin:0 0 6px}
+.pick ul{list-style:none;margin:0 0 22px;padding:0}
+.pick li{padding:2px 0}
+.pick li a{font-weight:700;text-underline-offset:5px}
+.pick .ann li{font-size:15px}
+.menu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.menu img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.menu b{display:block;margin-top:10px;font-size:17px}
+.menu .en{display:block;font-size:13px;color:var(--soft)}
+.yen{white-space:nowrap;font-weight:700}
+.menu .yen{display:block;font-size:17px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#c4301c;padding:0 8px;margin-left:8px;vertical-align:2px}
+.menu .badge{margin:4px 0 0}
+.sub{margin:48px 0 14px;font-size:18px;font-weight:700;border-left:4px solid var(--navy);padding-left:12px;line-height:1.4}
+.soup{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center}
+.soup img{aspect-ratio:1;object-fit:cover}
+.soup p{margin:0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:14px 4px;border-bottom:1px solid var(--line);font-weight:400}
+th{font-weight:700;width:34%}
+td.r{text-align:right}
+caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--soft);padding-top:10px}
+.bar{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;text-decoration:none;padding:12px 16px;min-height:48px;margin-top:28px}
+.bar:hover,.bar:focus-visible{background:#182a78}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gal img{aspect-ratio:1;object-fit:cover;width:100%}
+.access{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:28px}
+.map{width:100%;height:auto;background:#fff;border:1px solid #ddd}
+.access img{aspect-ratio:4/3;object-fit:cover;width:100%}
+footer{margin-top:clamp(56px,8vw,96px);background:var(--foot);color:#ddd;text-align:center;padding:36px 16px 28px;font-size:13px}
+footer ul{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}
+footer li+li::before{content:"|";margin:0 12px;color:#777}
+footer a{min-height:32px;display:inline-block}
+:focus-visible{outline:3px solid #f0a64a;outline-offset:2px}
+html[lang=en] .menu .en{display:none}
+@media(max-width:700px){.pick,.soup,.access{grid-template-columns:minmax(0,1fr)}.pick img{max-width:420px;margin:0 auto}.menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{aspect-ratio:4/3}.soup img{max-width:260px}.hint{display:none}}
+@media(max-width:520px){nav ul{gap:0 12px;padding:2px 8px}nav a{font-size:13px}.lang{position:static;margin:12px auto 0;width:max-content}th,td{display:block;width:auto;border:0;padding:2px 4px}tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}td.r{text-align:left}.logo{padding-top:12px}.stage{aspect-ratio:1}.tag{left:10px;bottom:10px;padding:6px 12px 8px}.tag b{font-size:16px}.pickbar{gap:4px;padding:8px}.pickbar button{padding:0 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top" id="top">
+    <span class="w"><svg viewBox="0 0 84 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="14" cy="14" r="12"/><circle cx="42" cy="14" r="12"/><circle cx="70" cy="14" r="12"/><path d="M14 14V2M14 14l10 7M14 14l-10 7M30 14h24M70 2l-10 19h20Z"/></svg><b>SEAmai<span>Kamakura</span></b></span>
+    <small>シーマイ鎌倉</small>
+  </a>
+  <div class="lang" role="group" aria-label="Language"><button id="l-ja" aria-pressed="true">JPN</button><button id="l-en" aria-pressed="false">ENG</button></div>
+</header>
+<nav aria-label="メニュー"><ul>
+  <li><a href="#about" data-en="About">SEAmaiについて</a></li>
+  <li><a href="#news" data-en="News">お知らせ</a></li>
+  <li><a href="#menu" data-en="Menu">メニュー</a></li>
+  <li><a href="#photo" data-en="Photo">写真</a></li>
+  <li><a href="#access" data-en="Access">店舗情報</a></li>
+</ul></nav>
+
+<div class="mv">
+  <div class="stage" id="stage">
+    <img src="img/display.jpg" width="980" height="625" alt="せいろに並んだ串焼売。えび、たこ、いか、しらす、チーズ">
+    <canvas id="c3d" aria-label="木箱に並んだ6種類の串焼売の3D。ドラッグで回転できます"></canvas>
+    <div class="hint" data-en="Drag to turn">ドラッグで回転</div>
+    <div class="tag" aria-live="polite"><b id="tagn">えび焼売</b><span id="tage">Shrimp shumai</span><span class="yen" id="tagp">650円</span></div>
+  </div>
+  <div class="pickbar" role="group" aria-label="味を選ぶ" id="pickbar">
+    <button data-k="ebi" data-en="Shrimp" aria-pressed="true">えび</button>
+    <button data-k="shirasu" data-en="Whitebait" aria-pressed="false">しらす</button>
+    <button data-k="tako" data-en="Octopus" aria-pressed="false">たこ</button>
+    <button data-k="ika" data-en="Squid" aria-pressed="false">いか</button>
+    <button data-k="cheese" data-en="Cheese" aria-pressed="false">チーズ</button>
+    <button data-k="pork" data-en="Pork" aria-pressed="false">しゅうまい</button>
+  </div>
+</div>
+
+<section id="about" style="padding-top:clamp(36px,5vw,56px)">
+  <div class="in intro">
+    <h1 data-en="SEAmai Kamakura, Komachi-dori">SEAmai Kamakura　鎌倉小町通り</h1>
+    <p data-en="Two minutes from the East Exit of JR Kamakura Station, on Komachi-dori. We serve six kinds of shumai on a stick, steamed fresh in bamboo steamers: shrimp, whitebait, octopus, squid, cheese and pork. Perfect for eating as you stroll.">JR鎌倉駅東口から徒歩2分、小町通りにある串焼売のお店です。えび・しらす・たこ・いか・チーズ・しゅうまいの6種類を、せいろで蒸したてのままお渡しします。小町通りの食べ歩きにどうぞ。</p>
+  </div>
+</section>
+
+<section id="news">
+  <div class="in pick">
+    <img src="img/shirasu.jpg" width="691" height="800" alt="紙に包まれたしらす焼売の串">
+    <div>
+      <h3 data-en="[Recommended]">【おすすめメニュー】</h3>
+      <ul>
+        <li><a href="#menu" data-en="Shrimp shumai (No.1)">えび焼売（人気No.1）</a></li>
+        <li><a href="#menu" data-en="Whitebait shumai (No.2)">しらす焼売（人気No.2）</a></li>
+        <li><a href="#soup" data-en="Spicy soup gyoza">“ピリ辛” スープ餃子</a></li>
+      </ul>
+      <h3 data-en="[News]">【お知らせ】</h3>
+      <ul class="ann">
+        <li data-en="◆ Buy 2 or more and each stick is 50 yen off.">◆2本以上のご購入で、1本あたり50円引きになります。</li>
+        <li data-en="◆ All products contain pork.">◆全商品に豚肉を使用しています。</li>
+        <li data-en="◆ Takeaway only. We do not ship.">◆店頭でのお持ち帰りのみ、地方発送は行っておりません。</li>
+        <li data-en="◆ Alcohol is sold only to customers aged 20 and over.">◆お酒は20歳以上の方にのみ販売しております。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="in">
+    <div class="t"><h2>MENU</h2><span data-en="Shumai on a stick">串焼売</span></div>
+    <ul class="menu" id="list"></ul>
+
+    <h3 class="sub" data-en="Buy more, save more">まとめ買い</h3>
+    <table>
+      <tbody>
+        <tr><th data-en="1 stick">1本</th><td class="r"><span class="yen">650円</span></td></tr>
+        <tr><th data-en="2 sticks">2本</th><td class="r"><span class="yen">1,200円</span></td></tr>
+        <tr><th data-en="3 sticks">3本</th><td class="r"><span class="yen">1,800円</span></td></tr>
+        <tr><th data-en="4 sticks">4本</th><td class="r"><span class="yen">2,400円</span></td></tr>
+      </tbody>
+      <caption data-en="From 2 sticks, each stick is 600 yen. Mix any flavours.">2本以上は1本600円。味は自由に組み合わせられます。</caption>
+    </table>
+
+    <h3 class="sub" id="soup" data-en="Soup gyoza">スープ餃子</h3>
+    <div class="soup">
+      <img src="img/soup.jpg" width="724" height="800" alt="カップに入ったピリ辛スープ餃子">
+      <div>
+        <b style="font-size:18px" data-en="Spicy soup gyoza">“ピリ辛” スープ餃子</b><span class="badge" data-en="Popular">人気</span>
+        <p data-en="Gyoza in a spicy soup, served in a cup. Great on a cold day.">ピリッと辛いスープに餃子を浮かべて、カップでお渡しします。寒い日の食べ歩きに。</p>
+        <span class="yen" style="font-size:18px">650円</span>
+      </div>
+    </div>
+
+    <h3 class="sub" data-en="Drinks">ドリンク</h3>
+    <table>
+      <tbody>
+        <tr><th data-en="Draft beer (Asahi Super Dry)">生ビール（アサヒスーパードライ）</th><td class="r"><span class="yen">600円</span></td></tr>
+        <tr><th data-en="Shonan Gold sour">湘南ゴールドサワー</th><td class="r"><span class="yen">400円</span></td></tr>
+        <tr><th data-en="Shonan Shiosai lemon sour">湘南潮彩レモンサワー</th><td class="r"><span class="yen">400円</span></td></tr>
+        <tr><th data-en="Asahi Zero (non-alcoholic)">アサヒゼロ（ノンアルコール）</th><td class="r"><span class="yen">400円</span></td></tr>
+        <tr><th data-en="Soft drinks">ソフトドリンク</th><td class="r"><span class="yen">400円</span></td></tr>
+      </tbody>
+      <caption data-en="All products contain pork. Alcohol is sold only to customers aged 20 and over.">全商品に豚肉を使用しています。お酒は20歳以上の方にのみ販売しております。</caption>
+    </table>
+  </div>
+</section>
+
+<section id="photo">
+  <div class="in">
+    <div class="t"><h2>PHOTO</h2><span data-en="Photos">写真</span></div>
+    <div class="gal">
+      <img src="img/display.jpg" width="980" height="625" alt="木箱に並んだ串焼売">
+      <img src="img/front.jpg" width="1140" height="940" alt="SEAmai Kamakuraの店先">
+      <img src="img/soup.jpg" width="724" height="800" alt="ピリ辛スープ餃子">
+      <img src="img/drinks.jpg" width="395" height="800" alt="サワーの並ぶ冷蔵ケース">
+    </div>
+  </div>
+</section>
+
+<section id="access">
+  <div class="in">
+    <div class="t"><h2 data-en="ACCESS">アクセス/店舗情報</h2><span>ACCESS / SHOP INFO</span></div>
+    <div class="access">
+      <img src="img/front2.jpg" width="938" height="1000" alt="青い看板が目印のSEAmai Kamakuraの外観">
+      <svg class="map" viewBox="0 0 400 300" role="img" aria-label="JR鎌倉駅東口から小町通りに入って徒歩2分の場所にお店がある略図">
+        <path d="M100 280 L125 20" stroke="#e5e0d6" stroke-width="30" stroke-linecap="round"/>
+        <path d="M103 245 L113 140" stroke="#c4301c" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+        <path d="M260 280 L285 20" stroke="#e5e0d6" stroke-width="20" stroke-linecap="round"/>
+        <rect x="34" y="254" width="148" height="34" rx="4" fill="#1a1a1a"/>
+        <text x="108" y="276" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">JR鎌倉駅 東口</text>
+        <circle cx="114" cy="128" r="13" fill="#22389a"/><circle cx="114" cy="128" r="5" fill="#fff"/>
+        <text x="136" y="124" fill="#1a1a1a" font-size="16" font-weight="700">SEAmai</text>
+        <text x="136" y="144" fill="#5d5d5d" font-size="14">徒歩2分</text>
+        <text x="20" y="70" fill="#5d5d5d" font-size="14">小町通り</text>
+        <text x="282" y="190" fill="#5d5d5d" font-size="14">若宮大路</text>
+        <text x="170" y="30" fill="#5d5d5d" font-size="14">鶴岡八幡宮 ↑</text>
+      </svg>
+    </div>
+    <table>
+      <tbody>
+        <tr><th data-en="Shop">店舗名</th><td>SEAmai Kamakura（シーマイ鎌倉）</td></tr>
+        <tr><th data-en="Address">住所</th><td data-en="Komachi-dori, Kamakura, Kanagawa">神奈川県鎌倉市 小町通り</td></tr>
+        <tr><th data-en="Access">アクセス</th><td data-en="2 min walk from the East Exit of JR Kamakura Station">JR鎌倉駅東口から徒歩2分</td></tr>
+        <tr><th data-en="Hours">営業時間</th><td data-en="Every day 9:00–19:00">月〜日　9:00〜19:00</td></tr>
+        <tr><th data-en="Closed">定休日</th><td data-en="Open every day">無し</td></tr>
+        <tr><th data-en="Takeaway">テイクアウト</th><td data-en="Takeaway available (no shipping)">テイクアウト可（地方発送なし）</td></tr>
+        <tr><th data-en="Payment">お支払い</th><td data-en="Cash, PayPay">現金・PayPay</td></tr>
+        <tr><th data-en="Note">お店からのご案内</th><td data-en="All products contain pork.">全商品に豚肉を使用しています。</td></tr>
+      </tbody>
+    </table>
+    <a class="bar" href="https://www.google.com/maps/search/?api=1&query=SEAmai%20Kamakura" data-en="Open in Google Maps →">Googleマップで見る →</a>
+  </div>
+</section>
+
+<footer>
+  <ul>
+    <li><a href="#about" data-en="About">SEAmaiについて</a></li>
+    <li><a href="#menu" data-en="Menu">メニュー</a></li>
+    <li><a href="#access" data-en="Shop info">店舗情報</a></li>
+  </ul>
+  <div>Copyright © SEAmai Kamakura All Rights Reserved.</div>
+</footer>
+
+<script>
+{
+const items=[
+ {n:"えび焼売",en:"Shrimp",k:"ebi",p:"650円",tag:"人気No.1"},
+ {n:"しらす焼売",en:"Whitebait",k:"shirasu",p:"650円",tag:"人気No.2"},
+ {n:"しゅうまい",en:"Pork",k:"pork",p:"600円"},
+ {n:"たこ焼売",en:"Octopus",k:"tako",p:"650円"},
+ {n:"いか焼売",en:"Squid",k:"ika",p:"650円"},
+ {n:"チーズ焼売",en:"Cheese",k:"cheese",p:"650円"}
+];
+document.getElementById('list').innerHTML=items.map(i=>
+ `<li><img src="img/m/${i.k}.jpg" width="320" height="400" alt="${i.n}の串"><b data-en="${i.en} shumai">${i.n}</b><span class="en">${i.en}</span>${i.tag?`<span class="badge" data-en="${i.tag.replace('人気','Popular ')}">${i.tag}</span>`:''}<span class="yen">${i.p}</span></li>`).join('');
+let tagUpdate=()=>{};
+const setLang=en=>{
+  document.documentElement.lang=en?'en':'ja';
+  document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset.ja===undefined)e.dataset.ja=e.textContent;e.textContent=en?e.dataset.en:e.dataset.ja;});
+  document.getElementById('l-ja').setAttribute('aria-pressed',!en);
+  document.getElementById('l-en').setAttribute('aria-pressed',en);
+  try{localStorage.setItem('lang',en?'en':'ja')}catch(e){}
+  tagUpdate();
+};
+document.getElementById('l-ja').addEventListener('click',()=>setLang(false));
+document.getElementById('l-en').addEventListener('click',()=>setLang(true));
+try{if(localStorage.getItem('lang')==='en')setLang(true)}catch(e){}
+window.SEAmaiSite={setTag:f=>{tagUpdate=f;f();}};
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/BokehShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/BokehPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="js/seamai3d.js"></script>
+<script>
+{
+const stage=document.getElementById('stage');
+const btns=[...document.querySelectorAll('#pickbar [data-k]')];
+let cur='ebi',api=null;
+const F=()=>window.SEAmai3D&&window.SEAmai3D.FLAVOURS;
+const show=()=>{const f=F()&&F()[cur];if(!f)return;const en=document.documentElement.lang==='en';
+  document.getElementById('tagn').textContent=en?f.en:f.ja;document.getElementById('tage').textContent=en?'':f.en;
+  document.getElementById('tagp').textContent=en?f.p.replace('円',' yen'):f.p;};
+const pick=k=>{cur=k;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));show();if(api)api.select(k);};
+btns.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k)));
+if(window.SEAmaiSite)window.SEAmaiSite.setTag(show);
+try{
+  if(!window.THREE||!window.SEAmai3D)throw new Error('3D library not loaded');
+  api=window.SEAmai3D(document.getElementById('c3d'),{zoom:false,initial:cur,onReady:()=>requestAnimationFrame(()=>stage.classList.add('on'))});
+}catch(e){document.getElementById('pickbar').hidden=true;console.warn(e);}
+}
+</script>
+</body>
+</html>

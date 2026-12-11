@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEAmai 3D シューマイ</title>
+<meta name="claude:search" content="SEAmai Kamakuraの串焼売を写実的な3Dで眺めるページ。木箱のレース紙の上に、えび・しらす・たこ・いか・チーズ・しゅうまいの串が並び、湯気が立ちのぼります。ドラッグで回し、スクロールで寄り、味を選ぶとその串にピントが合います。今の画面を画像にもできます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&family=Noto+Sans+JP:wght@500;700&display=swap">
+<style>
+/* VOICE a food-photography 3D piece: warm, close, appetising
+   IDEA the shop's own wooden display tray, seen up close under warm counter lights
+   PICTURE the WebGL scene fills the screen: six flavours on lace paper, steam rising, shallow depth of field
+   COLOUR dark warm shop interior, brand navy for the selected flavour, white type
+   TYPE Inter 800 for the name + Noto Sans JP
+   LAYOUT full-screen canvas, name bottom-left, flavour switch bottom-centre; phone stacks */
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#1c130d;color:#fff;font:15px/1.5 "Noto Sans JP",sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.name{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(86px,calc(env(safe-area-inset-bottom) + 86px));pointer-events:none;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.name b{display:block;font:800 clamp(40px,7vw,88px)/.95 Inter,sans-serif;letter-spacing:-.03em}
+.name span{font-size:15px;color:#f1e4d2}
+.bar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px;border-radius:999px;background:rgba(20,12,8,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);width:max-content;max-width:96vw}
+.bar button{font:700 14px "Noto Sans JP",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:#f1e4d2;cursor:pointer}
+.bar button[aria-pressed=true]{background:#22389a;color:#fff}
+.bar button:focus-visible{outline:3px solid #ffb35c;outline-offset:2px}
+.hint{position:fixed;right:20px;top:18px;font-size:13px;color:#d9c7b0;pointer-events:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:#d9c7b0}
+#shot{position:fixed;inset:0;background:rgba(10,6,4,.9);display:none;place-items:center;padding:20px;z-index:9}
+#shot.on{display:grid}
+#shot div{text-align:center}
+#shot img{max-width:min(92vw,1000px);max-height:72vh;border-radius:14px;display:block;margin:0 auto 12px}
+#shot button{font:700 14px "Noto Sans JP",sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:#fff;color:#1c130d;cursor:pointer}
+@media(max-width:600px){.name{bottom:150px}.hint{display:none}.bar{border-radius:22px}}
+</style>
+</head>
+<body>
+<div id="load">Loading 3D…</div>
+<canvas id="c" aria-label="木箱に並んだ串焼売の3D。ドラッグで回転、スクロールで拡大できます"></canvas>
+<div class="name"><b id="nm">SEAmai</b><span id="sub">Kamakura ・ 串焼売</span></div>
+<div class="hint">drag to rotate ・ scroll to zoom</div>
+<div class="bar" role="group" aria-label="味を選ぶ">
+  <button data-k="ebi" aria-pressed="true">えび</button>
+  <button data-k="shirasu" aria-pressed="false">しらす</button>
+  <button data-k="tako" aria-pressed="false">たこ</button>
+  <button data-k="ika" aria-pressed="false">いか</button>
+  <button data-k="cheese" aria-pressed="false">チーズ</button>
+  <button data-k="pork" aria-pressed="false">しゅうまい</button>
+  <button id="png" aria-pressed="false">画像にする</button>
+</div>
+<div id="shot" role="dialog" aria-label="画像"><div><img id="shotimg" alt="3Dシーンの画像"><p style="color:#d9c7b0">長押し（スマホ）か右クリック（PC）で保存できます</p><button id="shotclose">閉じる</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/BokehShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/BokehPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="js/seamai3d.js"></script>
+<script>
+{
+const btns=[...document.querySelectorAll('.bar [data-k]')];
+let api=null;
+const onSelect=(k,f)=>{btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));document.getElementById('nm').textContent=f.ja;document.getElementById('sub').textContent=f.en+' ・ '+f.p;};
+try{
+  api=window.SEAmai3D(document.getElementById('c'),{preserve:true,initial:'ebi',onSelect,onReady:()=>document.getElementById('load').remove()});
+}catch(e){document.getElementById('load').textContent='3Dを表示できませんでした（WebGLが使えない環境です）';}
+btns.forEach(b=>b.addEventListener('click',()=>api&&api.select(b.dataset.k)));
+document.getElementById('png').addEventListener('click',()=>{if(!api)return;api.render();document.getElementById('shotimg').src=api.canvas.toDataURL('image/png');document.getElementById('shot').classList.add('on');});
+document.getElementById('shotclose').addEventListener('click',()=>document.getElementById('shot').classList.remove('on'));
+}
+</script>
+</body>
+</html>
