@@ -1,8 +1,12 @@
 node_modules/
+# 解説動画の途中生成物
 video/projects/*/build/
 video/projects/*/clips/*.mp4
 video/projects/*/clips/*.wav
 video/projects/*/out/
+.claude/skills/youtube-horizontal-video/examples/*/build/
+.claude/skills/youtube-horizontal-video/examples/*/out/
+.claude/skills/youtube-horizontal-video/examples/*/voice/
 # 公開リポジトリなので、出演者の画像は入れない
 video/presenter/*
 !video/presenter/README.md

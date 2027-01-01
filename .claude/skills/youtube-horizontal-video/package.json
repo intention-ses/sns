@@ -1,0 +1,15 @@
+{
+  "name": "youtube-horizontal-video",
+  "private": true,
+  "type": "module",
+  "description": "台本から横型のYouTube解説動画を組み立てるツール",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/lib.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-jp": "^6.0.2",
+    "budoux": "^0.11.0",
+    "lucide-static": "^1.98.0"
+  }
+}

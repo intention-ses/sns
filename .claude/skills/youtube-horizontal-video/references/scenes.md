@@ -4,7 +4,7 @@
 { "title": "動画の題名", "config": {}, "scenes": [ … ] }
 ```
 
-`config` には、`config.json` をこの動画だけ変えたい項目を書く。見本は `projects/sample/project.json`。
+`config` には、`config.json` の項目のうち、この動画だけ変えたいものを書く。見本は `examples/sample/project.json`。
 
 ## どの場面にも書けるもの
 | 項目 | 意味 |

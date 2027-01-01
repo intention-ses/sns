@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // 使い方:
-//   node tools/build.mjs check  <project>            台本・素材・はみ出しの確認だけ（声は不要）
-//   node tools/build.mjs script <project>            ElevenLabsのサイトに貼る原稿を voice/01.txt … に書き出す
-//   node tools/build.mjs voice  <project>            voice/01.mp3 … を文ごとに区切り、話す映像用の音声を書き出す
-//   node tools/build.mjs render <project> [--mock]   動画を書き出す
-// <project> は projects/ の下のフォルダ名。--mock は声がないまま、無音で見た目だけ確認する。
+//   node build.mjs check  <project>            台本・素材・はみ出しの確認だけ（声は不要）
+//   node build.mjs script <project>            ElevenLabsのサイトに貼る原稿を voice/01.txt … に書き出す
+//   node build.mjs voice  <project>            voice/01.mp3 … を文ごとに区切り、話す映像用の音声を書き出す
+//   node build.mjs render <project> [--mock]   動画を書き出す
+// <project> は project.json があるフォルダ（<作業フォルダ>/projects/<名前>）。作業フォルダの中からなら名前だけでもよい。
+// --mock は声がないまま、無音で見た目だけ確認する。
+// 設定は、このツールの config.json に <作業フォルダ>/config.json、project.json の config の順に重ねる。
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildTimeline, parseProject } from './lib/timeline.mjs'
 import { loadVoices, writeManuscripts } from './lib/voice.mjs'
@@ -17,7 +19,7 @@ import { grab, renderAll } from './lib/render.mjs'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const argv = process.argv.slice(2)
 const mock = argv.includes('--mock')
-const [cmd, name] = argv.filter(a => !a.startsWith('--'))
+const [cmd, target] = argv.filter(a => !a.startsWith('--'))
 const log = m => console.log(m)
 const readJson = f => JSON.parse(readFileSync(f, 'utf8'))
 const merge = (a, b) => { for (const [k, v] of Object.entries(b ?? {})) a[k] = v && typeof v === 'object' && !Array.isArray(v) ? merge({ ...a[k] }, v) : v; return a }
@@ -25,11 +27,14 @@ const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(
 
 async function main() {
   const base = readJson(join(root, 'config.json'))
-  if (!['check', 'script', 'voice', 'render'].includes(cmd) || !name) { log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 8).map(l => l.slice(3)).join('\n')); process.exit(1) }
+  if (!['check', 'script', 'voice', 'render'].includes(cmd) || !target) { log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 9).map(l => l.slice(3)).join('\n')); process.exit(1) }
 
-  const dir = join(root, 'projects', name)
+  const dir = [resolve(target), resolve('projects', target)].find(d => existsSync(join(d, 'project.json')))
+  if (!dir) throw new Error(`project.json が見つかりません: ${target}`)
+  const name = basename(dir)
   const project = readJson(join(dir, 'project.json'))
-  const cfg = merge(base, project.config)
+  const own = resolve(dir, '..', '..', 'config.json')
+  const cfg = merge(merge(base, existsSync(own) && own !== join(root, 'config.json') ? readJson(own) : {}), project.config)
   const scenes = parseProject(project)
 
   const flat = scenes.flatMap(s => s.lines)

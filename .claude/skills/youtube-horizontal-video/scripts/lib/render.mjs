@@ -118,7 +118,7 @@ function layers(scene, s, rect, cfg, dir, log) {
         }
         inputs.push('-i', file)
       } else {
-        const img = [join(dir, '..', '..', cfg.presenter.still)].find(existsSync)
+        const img = [resolve(dir, '..', '..', cfg.presenter.still)].find(existsSync)
         if (img) inputs.push(...still, '-t', String(len), '-i', img)
         else inputs.push('-f', 'lavfi', '-t', String(len), '-i', `color=0xC9CED6:s=${W}x${H}:r=${fps}`)
       }

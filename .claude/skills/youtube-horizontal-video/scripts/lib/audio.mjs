@@ -64,7 +64,7 @@ export function mix(timeline, cfg, dir, root) {
   const raw = join(dir, 'build', 'mix_raw.wav')
   if (!silent) ffmpeg(['-i', voice, '-af', `volume=${level(voice).toFixed(2)}dB,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120`, '-ar', String(RATE), '-c:a', 'pcm_f32le', even])
   const gain = silent ? 0 : level(even)
-  const bgm = A.bgm && [join(dir, A.bgm), join(root, A.bgm)].find(existsSync)
+  const bgm = A.bgm && [join(dir, A.bgm), join(dir, '..', '..', A.bgm), join(root, A.bgm)].find(existsSync)
   const inputs = ['-i', silent ? voice : even, '-i', sfx, ...(bgm ? ['-stream_loop', '-1', '-i', bgm] : [])]
   const f = [
     `[0:a]volume=${gain.toFixed(2)}dB,asplit=2[v][key]`,
