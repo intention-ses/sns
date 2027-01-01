@@ -1,0 +1,10 @@
+node_modules/
+video/projects/*/build/
+video/projects/*/clips/*.mp4
+video/projects/*/clips/*.wav
+video/projects/*/out/
+# 公開リポジトリなので、出演者の画像は入れない
+video/presenter/*
+!video/presenter/README.md
+# 声の音声と、貼り付け用の原稿（script で作り直せる）
+video/projects/*/voice/

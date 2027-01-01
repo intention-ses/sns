@@ -1,0 +1,38 @@
+{
+  "channel": {
+    "name": "",
+    "accent": "AI"
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "voice": {
+    "name": "Maya",
+    "voiceId": "0MPhmxGJNIwJQG8B4gPr",
+    "source": "ElevenLabsのサイト「テキスト読み上げ」で生成してダウンロード",
+    "tempo": 1.0
+  },
+  "timing": {
+    "lead": 0.25,
+    "lineGap": 0.3,
+    "tail": 0.25,
+    "chapterGap": 0.45
+  },
+  "captions": {
+    "maxChars": 26,
+    "targetChars": 20
+  },
+  "audio": {
+    "bgm": "assets/bgm.ogg",
+    "bgmDb": -27,
+    "sfxDb": -14,
+    "lufs": -14
+  },
+  "presenter": {
+    "still": "presenter/desk.png",
+    "higgsfieldId": "e9bbf41f-e7c4-4172-8acc-9eeb23cdf100",
+    "maxClipSeconds": 28
+  }
+}
